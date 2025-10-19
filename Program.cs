@@ -4,30 +4,20 @@ using MyWebApp.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --------------------
-// 1️⃣ Registrar servicios
-// --------------------
-
-// Razor Pages
+// Agregar servicios
 builder.Services.AddRazorPages();
 
-// DbContext con SQL Server
+// Registrar DbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Identity
-builder.Services.AddDefaultIdentity<IdentityUser>(options =>
-    options.SignIn.RequireConfirmedAccount = false)
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// --------------------
-// 2️⃣ Construir la app
-// --------------------
+
 var app = builder.Build();
 
-// --------------------
-// 3️⃣ Middleware
-// --------------------
+// Middleware
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -38,11 +28,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// Identity
-app.UseAuthentication();
+app.UseAuthentication(); // IMPORTANTE: antes de UseAuthorization
 app.UseAuthorization();
 
-// Mapear Razor Pages
 app.MapRazorPages();
-
 app.Run();

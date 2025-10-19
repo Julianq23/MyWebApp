@@ -1,0 +1,21 @@
+@page
+@model MyWebApp.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h2>Eliminar Producto</h2>
+        </div>
+        <div class="card-body">
+            <h4>¿Seguro que quieres eliminar este producto?</h4>
+            <p><strong>@Model.Product.Name</strong> - @Model.Product.Price.ToString("C")</p>
+            <form method="post">
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+                <a asp-page="./Index" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>

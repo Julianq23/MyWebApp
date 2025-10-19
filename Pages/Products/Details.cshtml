@@ -1,0 +1,17 @@
+@page
+@model MyWebApp.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h2>@Model.Product.Name</h2>
+        </div>
+        <div class="card-body">
+            <p><strong>Precio:</strong> @Model.Product.Price.ToString("C")</p>
+            <a asp-page="./Index" class="btn btn-primary">Volver</a>
+        </div>
+    </div>
+</div>

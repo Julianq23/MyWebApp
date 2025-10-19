@@ -1,0 +1,31 @@
+@page
+@model MyWebApp.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h1 class="mb-4">Nuestros Productos</h1>
+
+<p>
+    <a class="btn btn-success mb-4" asp-page="Create">Crear Nuevo Producto</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model.Products)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text"><strong>Precio:</strong> @item.Price.ToString("C")</p>
+                </div>
+                <div class="card-footer text-center">
+                    <a class="btn btn-primary btn-sm me-1" asp-page="./Edit" asp-route-id="@item.Id">Editar</a>
+                    <a class="btn btn-info btn-sm me-1" asp-page="./Details" asp-route-id="@item.Id">Detalles</a>
+                    <a class="btn btn-danger btn-sm" asp-page="./Delete" asp-route-id="@item.Id">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
